@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divya Kumar | Finance Operations & Financial Analysis ePortfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-hero: #0b132b;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent-gold: #c59b27;
+            --accent-gold-hover: #a8821d;
+            --accent-gold-soft: #fef9c3;
+            --accent-navy: #1e293b;
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0 24px;
+        }
+
+        .nav-container {
+            max-width: 1160px;
+            margin: 0 auto;
+            height: 68px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--bg-hero);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--bg-hero);
+        }
+
+        /* Editorial Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #0b132b 0%, #1c2541 100%);
+            color: #ffffff;
+            padding: 84px 24px 92px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(197, 155, 39, 0.14) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-kicker {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #f3d06b;
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #e2e8f0;
+            margin-bottom: 12px;
+        }
+
+        .hero-desc {
+            max-width: 680px;
+            font-size: 1.02rem;
+            color: #94a3b8;
+            margin-bottom: 34px;
+            line-height: 1.7;
+        }
+
+        .btn-hero {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--accent-gold);
+            color: #0b132b;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 13px 26px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-hero:hover {
+            background-color: #dfb336;
+            transform: translateY(-1px);
+        }
+
+        /* Section Containers */
+        .section {
+            padding: 76px 24px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .section-alt {
+            background-color: var(--bg-secondary);
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .cluster-label {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-gold-hover);
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--bg-hero);
+            margin-bottom: 14px;
+            line-height: 1.25;
+        }
+
+        .section-intro {
+            max-width: 780px;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        /* Cluster A: Identity Card */
+        .identity-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        .headshot-placeholder {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0b132b 0%, #243b55 100%);
+            border: 4px solid var(--accent-gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .headshot-initials {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #f3d06b;
+            line-height: 1;
+        }
+
+        .headshot-note {
+            font-size: 0.68rem;
+            color: #cbd5e1;
+            margin-top: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .identity-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--bg-hero);
+            margin-bottom: 10px;
+        }
+
+        .identity-positioning {
+            font-size: 1.03rem;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+            line-height: 1.65;
+        }
+
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background-color: #f1f5f9;
+            color: var(--bg-hero);
+            border: 1px solid var(--border-medium);
+        }
+
+        .badge-target {
+            background-color: #fefce8;
+            border-color: #fde047;
+            color: #854d0e;
+        }
+
+        .contact-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .contact-strip a {
+            color: var(--bg-hero);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-strip a:hover {
+            text-decoration: underline;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            transition: all 0.18s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-navy {
+            background-color: var(--bg-hero);
+            color: #ffffff;
+        }
+
+        .btn-navy:hover {
+            background-color: #1e293b;
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: #0b132b;
+        }
+
+        .btn-gold:hover {
+            background-color: #dfb336;
+        }
+
+        .btn-outline {
+            background-color: #ffffff;
+            color: var(--bg-hero);
+            border-color: var(--border-medium);
+        }
+
+        .btn-outline:hover {
+            background-color: #f8fafc;
+            border-color: var(--bg-hero);
+        }
+
+        /* Two-Column About & Experience Grid */
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .info-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .info-panel h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--bg-hero);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-gold);
+            display: inline-block;
+        }
+
+        .edu-item {
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .edu-title {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: var(--bg-hero);
+        }
+
+        .edu-meta {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-gold-hover);
+            margin: 3px 0 8px;
+        }
+
+        .edu-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .edu-desc ul {
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+
+        .edu-desc li {
+            margin-bottom: 5px;
+        }
+
+        /* Cluster B: Project Case Studies */
+        .project-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .project-heading h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--bg-hero);
+            margin-bottom: 4px;
+        }
+
+        .project-submeta {
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .role-box {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--accent-gold);
+            padding: 14px 18px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+
+        .ppo-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .ppo-card {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .ppo-card-header {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-gold-hover);
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .ppo-highlight {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--bg-hero);
+            margin-bottom: 10px;
+        }
+
+        .ppo-body {
+            font-size: 0.89rem;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+        }
+
+        .ppo-body ul {
+            padding-left: 16px;
+        }
+
+        .ppo-body li {
+            margin-bottom: 6px;
+        }
+
+        .evidence-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--bg-hero);
+            text-decoration: none;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-medium);
+        }
+
+        .evidence-link:hover {
+            color: var(--accent-gold-hover);
+            text-decoration: underline;
+        }
+
+        .placeholder-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .placeholder-card {
+            background: #ffffff;
+            border: 1.5px dashed var(--border-medium);
+            border-radius: var(--radius-md);
+            padding: 24px;
+        }
+
+        .status-pill {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        /* Cluster C: Skills & Tools */
+        .skills-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 32px;
+        }
+
+        .pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: #f8fafc;
+            border: 1px solid var(--border-medium);
+            color: var(--bg-hero);
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+        }
+
+        .cert-box {
+            background: var(--bg-card);
+            border: 1px dashed var(--border-medium);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* Contact & Footer */
+        .contact-panel {
+            background: var(--bg-hero);
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 44px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .contact-panel h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .contact-panel p {
+            color: #cbd5e1;
+            margin-bottom: 24px;
+            font-size: 0.96rem;
+        }
+
+        .contact-details-list {
+            list-style: none;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+        }
+
+        .contact-details-list li {
+            margin-bottom: 10px;
+        }
+
+        .contact-details-list a {
+            color: #f3d06b;
+            text-decoration: none;
+        }
+
+        .contact-details-list a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #060b19;
+            color: #94a3b8;
+            text-align: center;
+            padding: 28px 24px;
+            font-size: 0.84rem;
+        }
+
+        footer a {
+            color: #e2e8f0;
+            text-decoration: none;
+        }
+
+        @media (max-width: 920px) {
+            .identity-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .headshot-placeholder {
+                margin: 0 auto;
+            }
+            .badges-row, .contact-strip, .cta-row {
+                justify-content: center;
+            }
+            .two-col-grid, .ppo-columns, .skills-split, .placeholder-grid, .contact-panel {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-brand">Divya Kumar</a>
+            <ul class="nav-links">
+                <li><a href="#identity">Identity</a></li>
+                <li><a href="#about">About & Experience</a></li>
+                <li><a href="#projects">Projects (Evidence)</a></li>
+                <li><a href="#skills">Skills & Tools</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Editorial Hero Banner -->
+    <header class="hero-banner">
+        <div class="hero-inner">
+            <span class="hero-kicker">PGDM (Finance) · FIIB New Delhi · Batch 2026–2028</span>
+            <h1 class="hero-title">Finance. Reconciliation. Insights.</h1>
+            <p class="hero-subtitle">Turning financial data into actionable operational and strategic decisions.</p>
+            <p class="hero-desc">
+                Finance professional with corporate experience at Cognizant in high-volume reconciliation, automated reporting, and audit compliance—pursuing a PGDM in Finance to bridge operational rigor with corporate finance and advisory.
+            </p>
+            <a href="#identity" class="btn-hero">Explore My Portfolio ↓</a>
+        </div>
+    </header>
+
+    <!-- Cluster A: Professional Identity -->
+    <section id="identity" class="section">
+        <div class="container">
+            <span class="cluster-label">Cluster A · Professional Identity</span>
+            <div class="identity-card">
+                <div class="headshot-placeholder" title="Replace with formal headshot photo">
+                    <span class="headshot-initials">DK</span>
+                    <span class="headshot-note">Photo Slot</span>
+                </div>
+                <div>
+                    <h2 class="identity-name">Divya Kumar</h2>
+                    <p class="identity-positioning">
+                        Finance practitioner and PGDM candidate specializing in financial operations, reconciliation automation, and accounting controls—backed by 2+ years of industry experience managing 5,000+ daily financial transactions at Cognizant and end-to-end accounting at Durga Filters Pvt. Ltd.
+                    </p>
+                    <div class="badges-row">
+                        <span class="badge">PGDM (Finance) · FIIB, New Delhi (2026–Present)</span>
+                        <span class="badge">B.Com · Mata Sundri College, Delhi University</span>
+                        <span class="badge badge-target">Target: Financial Analyst</span>
+                        <span class="badge badge-target">Target: Financial Operations Specialist</span>
+                        <span class="badge badge-target">Target: Finance & Strategy Consultant</span>
+                    </div>
+                    <div class="contact-strip">
+                        <span>📍 Delhi, India</span>
+                        <span>📞 <a href="tel:+919560561147">+91-9560561147</a></span>
+                        <span>✉️ <a href="mailto:kumardivya147@gmail.com">kumardivya147@gmail.com</a></span>
+                        <span>🔗 <a href="https://www.linkedin.com/in/divya-k-19a188213/" target="_blank" rel="noopener">linkedin.com/in/divya-k-19a188213</a></span>
+                    </div>
+                    <div class="cta-row">
+                        <a href="Divya-Finance+CV.pdf" target="_blank" class="btn btn-navy">📄 Download Resume (PDF)</a>
+                        <a href="https://www.linkedin.com/in/divya-k-19a188213/" target="_blank" rel="noopener" class="btn btn-gold">in LinkedIn Profile ↗</a>
+                        <a href="#certifications" class="btn btn-outline">🎓 Certifications</a>
+                        <a href="https://github.com/28-divyakumar-del" target="_blank" rel="noopener" class="btn btn-outline">GitHub Repo (Main) ↗</a>
+                        <a href="https://github.com/kumardivya147-a11y" target="_blank" rel="noopener" class="btn btn-outline">GitHub Repo (Projects) ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About, Education & Professional Experience -->
+    <section id="about" class="section section-alt">
+        <div class="container">
+            <span class="cluster-label">Academic & Corporate Foundation</span>
+            <h2 class="section-title">About, Education & Work Experience</h2>
+            <p class="section-intro">
+                Combining hands-on experience in enterprise financial operations, SLA-driven reconciliations, and statutory book finalization with advanced management training in corporate finance and investment research.
+            </p>
+
+            <div class="two-col-grid">
+                <!-- Left Column: Education -->
+                <div class="info-panel">
+                    <h3>Education & Academic Credentials</h3>
+
+                    <div class="edu-item">
+                        <div class="edu-title">Post Graduate Diploma in Management (PGDM — Finance)</div>
+                        <div class="edu-meta">Fortune Institute of International Business (FIIB), New Delhi · 2026–Present</div>
+                        <p class="edu-desc">
+                            Advancing expertise in corporate finance, financial statement analysis, investment research, and strategic business consulting.
+                        </p>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="edu-title">Bachelor of Commerce (B.Com)</div>
+                        <div class="edu-meta">Mata Sundri College for Women, University of Delhi · 2020–2023</div>
+                        <p class="edu-desc">
+                            Built foundational grounding in financial accounting, corporate law, auditing principles, and business economics.
+                        </p>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="edu-title">Senior Secondary (Class XII) & Secondary (Class X)</div>
+                        <div class="edu-meta">G.D. Goenka Public School (CBSE) · 2018–2020</div>
+                        <p class="edu-desc">
+                            Class XII (Commerce Stream): <strong>90%</strong> · Class X: <strong>86%</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Corporate Experience -->
+                <div class="info-panel">
+                    <h3>Corporate Experience</h3>
+
+                    <div class="edu-item">
+                        <div class="edu-title">Financial Operations & Reconciliation Specialist</div>
+                        <div class="edu-meta">Cognizant · Nov 2024 – Mar 2026</div>
+                        <div class="edu-desc">
+                            <ul>
+                                <li>Managed <strong>5,000+ daily financial transactions</strong>, executing cash reconciliations and resolving discrepancies within strict SLAs.</li>
+                                <li>Built automated reporting solutions that <strong>reduced processing time by 15%</strong> and <strong>improved data accuracy by 10%</strong>.</li>
+                                <li>Prepared reconciliation reports, KPI analyses, and performance dashboards for internal stakeholders and clients.</li>
+                                <li>Supported internal and external audits through financial data reviews and compliance control validation.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="edu-title">Accounts Assistant</div>
+                        <div class="edu-meta">Durga Filters Pvt. Ltd. · Jul 2023 – Aug 2024</div>
+                        <div class="edu-desc">
+                            <ul>
+                                <li>Managed end-to-end accounting including book finalization, bank statement reconciliations, and preparation of Income Statements, Balance Sheets, and Cash Flow reports.</li>
+                                <li>Administered payroll operations, commission calculations, employee reimbursements, and Accounts Payable/Receivable cycles.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cluster B: Verified Project Evidence -->
+    <section id="projects" class="section">
+        <div class="container">
+            <span class="cluster-label">Cluster B · Verified Project Evidence</span>
+            <h2 class="section-title">Featured Projects (Purpose → Process → Outcome)</h2>
+            <p class="section-intro">
+                Every project separates individual contributions from organizational outcomes and links directly to working repositories on GitHub. Additional PGDM projects will be linked here as they are uploaded.
+            </p>
+
+            <!-- Project 1: Active GitHub & Experience Evidence -->
+            <article class="project-block">
+                <div class="project-top">
+                    <div class="project-heading">
+                        <h3>1. High-Volume Financial Reconciliation & Automated Reporting Workflow</h3>
+                        <p class="project-submeta">Financial Operations & Reporting · Hosted on GitHub · Operational Process Improvement</p>
+                    </div>
+                    <a href="https://github.com/28-divyakumar-del" target="_blank" rel="noopener" class="btn btn-navy">Open GitHub Repository ↗</a>
+                </div>
+
+                <div class="role-box">
+                    <strong>My Role & Individual Contribution:</strong> Individual Operations & Reporting Analyst. Personally executed daily cash reconciliations across 5,000+ transactions, identified manual reporting bottlenecks, designed standardized MS Excel reporting templates, and validated audit documentation.
+                </div>
+
+                <div class="ppo-columns">
+                    <div class="ppo-card">
+                        <div>
+                            <div class="ppo-card-header">Purpose · Operational Objective</div>
+                            <p class="ppo-body">
+                                Eliminate manual reconciliation delays across high-volume daily transaction flows while maintaining zero-defect compliance for internal and external financial audits.
+                            </p>
+                        </div>
+                        <a href="https://github.com/kumardivya147-a11y" target="_blank" rel="noopener" class="evidence-link">View Project Repository (A11y) ↗</a>
+                    </div>
+
+                    <div class="ppo-card">
+                        <div>
+                            <div class="ppo-card-header">Process · Methodology & Tools</div>
+                            <div class="ppo-body">
+                                <ul>
+                                    <li>Validated financial records against internal policy thresholds and SLA timelines.</li>
+                                    <li>Mapped recurring discrepancy root causes across cross-functional teams.</li>
+                                    <li>Engineered automated Excel reconciliation and KPI summary templates.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <a href="https://github.com/28-divyakumar-del" target="_blank" rel="noopener" class="evidence-link">Inspect Working Files on GitHub ↗</a>
+                    </div>
+
+                    <div class="ppo-card">
+                        <div>
+                            <div class="ppo-card-header">Outcome · Quantified Impact</div>
+                            <p class="ppo-highlight">15% Faster Processing · +10% Data Accuracy</p>
+                            <div class="ppo-body">
+                                <ul>
+                                    <li>Sustained accurate reconciliation across <strong>5,000+ daily transactions</strong>.</li>
+                                    <li>Cut reporting turnaround time by <strong>15%</strong> and improved accuracy by <strong>10%</strong>.</li>
+                                    <li>Maintained full audit readiness across review cycles.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <a href="https://github.com/28-divyakumar-del" target="_blank" rel="noopener" class="evidence-link">Verify Deliverable Artifacts ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 2: Accounting & Financial Statement Finalization -->
+            <article class="project-block">
+                <div class="project-top">
+                    <div class="project-heading">
+                        <h3>2. End-to-End Financial Statement Finalization & Cash Flow Control</h3>
+                        <p class="project-submeta">Corporate Accounting & Payroll Control · Durga Filters Pvt. Ltd. · Financial Reporting</p>
+                    </div>
+                    <a href="https://github.com/kumardivya147-a11y" target="_blank" rel="noopener" class="btn btn-outline">GitHub Workspace ↗</a>
+                </div>
+
+                <div class="role-box">
+                    <strong>My Role & Individual Contribution:</strong> Accounts Assistant (Sole Operational Owner for Book Finalization & Reconciliations). Independently prepared Income Statements, Balance Sheets, and Cash Flow reports, reconciled multi-bank statements, and verified journal entries and payroll disbursements.
+                </div>
+
+                <div class="ppo-columns">
+                    <div class="ppo-card">
+                        <div>
+                            <div class="ppo-card-header">Purpose · Business Context</div>
+                            <p class="ppo-body">
+                                Ensure complete, accurate, and compliant financial statements alongside timely payroll and working-capital (AP/AR) tracking for monthly and annual reporting cycles.
+                            </p>
+                        </div>
+                        <span class="evidence-link" style="color: var(--text-muted); cursor: default;">Artifact: Sanitized Template To Be Added</span>
+                    </div>
+
+                    <div class="ppo-card">
+                        <div>
+                            <div class="ppo-card-header">Process · Execution & Controls</div>
+                            <div class="ppo-body">
+                                <ul>
+                                    <li>Verified journal entries and ledger balances against accounting standards prior to closing.</li>
+                                    <li>Reconciled bank statements, vendor payables, and customer receivables.</li>
+                                    <li>Calculated monthly salaries, sales commissions, and employee reimbursements.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="evidence-link" style="color: var(--text-muted); cursor: default;">Artifact: Reconciliation Sheet To Be Added</span>
+                    </div>
+
+                    <div class="ppo-card">
+                        <div>
+                            <div class="ppo-card-header">Outcome · Operational Result</div>
+                            <p class="ppo-highlight">100% On-Time Reporting & Payroll Cycles</p>
+                            <div class="ppo-body">
+                                <ul>
+                                    <li>Delivered error-free Income Statement, Balance Sheet, and Cash Flow reports across 14 months.</li>
+                                    <li>Strengthened pre-closing balance reviews to prevent ledger discrepancies.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <span class="evidence-link" style="color: var(--text-muted); cursor: default;">Artifact: Summary Case Note To Be Added</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Slots for Upcoming GitHub Projects (Projects 3–4) -->
+            <div class="placeholder-grid">
+                <div class="placeholder-card">
+                    <span class="status-pill">To Be Added · Project 3</span>
+                    <h3 style="font-size: 1.1rem; color: var(--bg-hero); margin-bottom: 8px;">PGDM Finance Case Study — Financial Statement & Ratio Analysis</h3>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary);">
+                        Reserved slot for upcoming FIIB Term 1 financial statement analysis workbook, ratio benchmarking, and red-flag screening model to be uploaded via GitHub.
+                    </p>
+                </div>
+
+                <div class="placeholder-card">
+                    <span class="status-pill">To Be Added · Project 4</span>
+                    <h3 style="font-size: 1.1rem; color: var(--bg-hero); margin-bottom: 8px;">PGDM Capstone / Research Project — Corporate Valuation & Advisory</h3>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary);">
+                        Reserved slot for upcoming investment research or business consulting deliverable with Purpose → Process → Outcome evidence links.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cluster C: Skills, Tools & Certifications -->
+    <section id="skills" class="section section-alt">
+        <div class="container">
+            <span class="cluster-label">Cluster C · Credible Capabilities</span>
+            <h2 class="section-title">Demonstrable Skills & Software Tools</h2>
+            <p class="section-intro">
+                Functional skills and software tools are separated and restricted strictly to capabilities demonstrated through verified corporate experience and repository work.
+            </p>
+
+            <div class="skills-split">
+                <div class="info-panel">
+                    <h3>Core Domain & Analytical Skills</h3>
+                    <div class="pill-container">
+                        <span class="skill-tag">Cash & Bank Reconciliation</span>
+                        <span class="skill-tag">Financial Statement Preparation</span>
+                        <span class="skill-tag">KPI & Variance Reporting</span>
+                        <span class="skill-tag">Audit Readiness & Compliance Control</span>
+                        <span class="skill-tag">Accounts Payable & Receivable Management</span>
+                        <span class="skill-tag">Payroll & Commission Accounting</span>
+                        <span class="skill-tag">Process Gap Analysis</span>
+                        <span class="skill-tag">Stakeholder & Client Communication</span>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <h3>Software & Technical Tools</h3>
+                    <div class="pill-container">
+                        <span class="skill-tag">Microsoft Excel (Automated Reporting, Reconciliations & Dashboards)</span>
+                        <span class="skill-tag">Financial Data Management Systems</span>
+                        <span class="skill-tag">GitHub (Repository & Portfolio Hosting)</span>
+                        <span class="skill-tag">Accounting & Bookkeeping Software</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div id="certifications" class="cert-box">
+                <div>
+                    <span class="status-pill">Status: To Be Added</span>
+                    <h3 style="font-size: 1.15rem; color: var(--bg-hero); margin-bottom: 4px;">Certifications & Verified Credentials</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                        In accordance with FIIB ePortfolio standards, external certifications (e.g., NISM, Financial Modeling, Excel Analytics) will be published here with direct issuer verification links once completed.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="contact-panel">
+                <div>
+                    <span class="cluster-label" style="color: #f3d06b;">Recruiter & Placement Connect</span>
+                    <h2>Get in Touch</h2>
+                    <p>
+                        Available for Summer Internships, live finance projects, and entry-level roles in Financial Analysis, Financial Operations, and Finance Consulting.
+                    </p>
+                    <div class="cta-row">
+                        <a href="mailto:kumardivya147@gmail.com" class="btn btn-gold">✉️ Email Divya</a>
+                        <a href="https://www.linkedin.com/in/divya-k-19a188213/" target="_blank" rel="noopener" class="btn btn-outline" style="background: transparent; color: #fff;">Connect on LinkedIn ↗</a>
+                    </div>
+                </div>
+                <div>
+                    <ul class="contact-details-list">
+                        <li><strong>Location:</strong> Delhi, India (FIIB New Delhi Campus)</li>
+                        <li><strong>Phone:</strong> <a href="tel:+919560561147">+91-9560561147</a></li>
+                        <li><strong>Email:</strong> <a href="mailto:kumardivya147@gmail.com">kumardivya147@gmail.com</a></li>
+                        <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/divya-k-19a188213/" target="_blank" rel="noopener">linkedin.com/in/divya-k-19a188213</a></li>
+                        <li><strong>GitHub (Main):</strong> <a href="https://github.com/28-divyakumar-del" target="_blank" rel="noopener">github.com/28-divyakumar-del</a></li>
+                        <li><strong>GitHub (Projects):</strong> <a href="https://github.com/kumardivya147-a11y" target="_blank" rel="noopener">github.com/kumardivya147-a11y</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Divya Kumar · PGDM (Finance), FIIB New Delhi · Built to FIIB E-Portfolio Development Framework Standards</p>
+        <p style="margin-top: 6px;">
+            <a href="https://github.com/28-divyakumar-del" target="_blank" rel="noopener">Open GitHub ↗</a>
+        </p>
+    </footer>
+
+</body>
+</html>
